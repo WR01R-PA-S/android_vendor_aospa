@@ -15,5 +15,5 @@
   <project path="vendor/xiaomi/marble" name="proprietary_vendor_xiaomi_marble" remote="setsuna" />
   <project path="vendor/xiaomi/marble-firmware" name="proprietary_vendor_xiaomi_marble-firmware" remote="setsuna" />
   <project path="vendor/xiaomi/sm8450-common" name="proprietary_vendor_xiaomi_sm8450-common" remote="setsuna" />
-  <project path="vendor/xiaomi/camera" name="proprietary_vendor_xiaomi_camera" remote="blobs-gitlab" revision="calcite-marble" clone-depth="1" />
+  <project path="vendor/xiaomi/camera" name="proprietary_vendor_xiaomi_camera" remote="setsuna" />
 </manifest>
