@@ -8,6 +8,19 @@
 
 #include <aidl/vendor/lineage/health/BnFastCharge.h>
 
+#ifndef HEALTH_FAST_CHARGE_NODE
+#define HEALTH_FAST_CHARGE_NODE
+#endif
+#ifndef HEALTH_FAST_CHARGE_VALUE_NONE
+#define HEALTH_FAST_CHARGE_VALUE_NONE
+#endif
+#ifndef HEALTH_FAST_CHARGE_VALUE_FAST_CHARGE
+#define HEALTH_FAST_CHARGE_VALUE_FAST_CHARGE
+#endif
+#ifndef HEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE
+#define HEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE
+#endif
+
 namespace aidl {
 namespace vendor {
 namespace lineage {

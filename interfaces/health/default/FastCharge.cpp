@@ -50,6 +50,11 @@ ndk::ScopedAStatus FastCharge::getFastChargeMode(FastChargeMode* _aidl_return) {
 
 ndk::ScopedAStatus FastCharge::setFastChargeMode(FastChargeMode in_mode,
                                                  FastChargeMode* _aidl_return) {
+    if (!fastChargeConfig.node) {
+        LOG(ERROR) << "Fast charge not supported";
+        return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+
     auto value = fastChargeConfig.valueToMode(in_mode);
     if (!value) {
         LOG(ERROR) << "Unsupported fast charge mode: " << static_cast<int>(in_mode);
@@ -68,7 +73,7 @@ binder_status_t FastCharge::dump(int fd, const char** args, uint32_t numArgs) {
     int64_t supportedFastChargeModes;
     getSupportedFastChargeModes(&supportedFastChargeModes);
 
-    FastChargeMode fastChargeMode;
+    FastChargeMode fastChargeMode{};
     getFastChargeMode(&fastChargeMode);
 
     dprintf(fd, "Fast charge supported modes: %ld\n", supportedFastChargeModes);

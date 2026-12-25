@@ -54,12 +54,19 @@ soong_config_module_type {
         "target_health_charging_control_supports_toggle",
         "target_health_charging_control_supports_bypass",
         "target_health_charging_control_supports_deadline",
+        "target_health_charging_control_supports_limit",
     ],
     value_variables: [
         "target_health_charging_control_charging_path",
         "target_health_charging_control_charging_enabled",
         "target_health_charging_control_charging_disabled",
         "target_health_charging_control_deadline_path",
+        "target_health_charging_control_limit_start_path",
+        "target_health_charging_control_limit_stop_path",
+        "target_health_fast_charge_node",
+        "target_health_fast_charge_value_none",
+        "target_health_fast_charge_value_fast_charge",
+        "target_health_fast_charge_value_super_fast_charge",
     ],
     properties: ["cppflags"],
 }
@@ -76,6 +83,9 @@ health_charging_control {
         target_health_charging_control_supports_deadline: {
             cppflags: ["-DHEALTH_CHARGING_CONTROL_SUPPORTS_DEADLINE"],
         },
+        target_health_charging_control_supports_limit: {
+            cppflags: ["-DHEALTH_CHARGING_CONTROL_SUPPORTS_LIMIT"],
+        },
         target_health_charging_control_charging_path: {
             cppflags: ["-DHEALTH_CHARGING_CONTROL_CHARGING_PATH=\"%s\""],
         },
@@ -87,6 +97,24 @@ health_charging_control {
         },
         target_health_charging_control_deadline_path: {
             cppflags: ["-DHEALTH_CHARGING_CONTROL_DEADLINE_PATH=\"%s\""],
+        },
+        target_health_charging_control_limit_start_path: {
+            cppflags: ["-DHEALTH_CHARGING_CONTROL_LIMIT_START_PATH=\"%s\""],
+        },
+        target_health_charging_control_limit_stop_path: {
+            cppflags: ["-DHEALTH_CHARGING_CONTROL_LIMIT_STOP_PATH=\"%s\""],
+        },
+        target_health_fast_charge_node: {
+            cppflags: ["-DHEALTH_FAST_CHARGE_NODE=\"%s\""],
+        },
+        target_health_fast_charge_value_none: {
+            cppflags: ["-DHEALTH_FAST_CHARGE_VALUE_NONE=\"%s\""],
+        },
+        target_health_fast_charge_value_fast_charge: {
+            cppflags: ["-DHEALTH_FAST_CHARGE_VALUE_FAST_CHARGE=\"%s\""],
+        },
+        target_health_fast_charge_value_super_fast_charge: {
+            cppflags: ["-DHEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE=\"%s\""],
         },
     },
 }

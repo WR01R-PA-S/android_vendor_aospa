@@ -23,9 +23,9 @@ SOONG_CONFIG_aospaGlobalVars += \
     uses_egl_display_array \
     target_health_charging_control_charging_enabled \
     target_health_charging_control_charging_disabled \
-    target_health_charging_control_deadline_path \
     target_health_charging_control_supports_bypass \
     target_health_charging_control_supports_deadline \
+    target_health_charging_control_supports_limit \
     target_health_charging_control_supports_toggle \
     target_init_vendor_lib \
     target_ld_shim_libs \
@@ -37,12 +37,41 @@ ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH),)
 SOONG_CONFIG_aospaGlobalVars += \
     target_health_charging_control_charging_path
 endif
+ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_DEADLINE_PATH),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_charging_control_deadline_path
+endif
+ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_LIMIT_START_PATH),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_charging_control_limit_start_path
+endif
+ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_LIMIT_STOP_PATH),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_charging_control_limit_stop_path
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_NODE),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_fast_charge_node
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_NONE),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_fast_charge_value_none
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_FAST_CHARGE),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_fast_charge_value_fast_charge
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_fast_charge_value_super_fast_charge
+endif
 
 # Set default values
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED ?= 1
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED ?= 0
 TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS ?= true
 TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_DEADLINE ?= false
+TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_LIMIT ?= false
 TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE ?= true
 TARGET_INIT_VENDOR_LIB ?= vendor_init
 TARGET_SURFACEFLINGER_UDFPS_LIB ?= surfaceflinger_udfps_lib
@@ -61,11 +90,32 @@ SOONG_CONFIG_aospaGlobalVars_target_libcameraservice_ext_lib := $(TARGET_CAMERA_
 ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH),)
 SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_charging_path := $(TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH)
 endif
+ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_DEADLINE_PATH),)
+SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_deadline_path := $(TARGET_HEALTH_CHARGING_CONTROL_DEADLINE_PATH)
+endif
+ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_LIMIT_START_PATH),)
+SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_limit_start_path := $(TARGET_HEALTH_CHARGING_CONTROL_LIMIT_START_PATH)
+endif
+ifneq ($(TARGET_HEALTH_CHARGING_CONTROL_LIMIT_STOP_PATH),)
+SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_limit_stop_path := $(TARGET_HEALTH_CHARGING_CONTROL_LIMIT_STOP_PATH)
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_NODE),)
+SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_node := $(TARGET_HEALTH_FAST_CHARGE_NODE)
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_NONE),)
+SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_value_none := $(TARGET_HEALTH_FAST_CHARGE_VALUE_NONE)
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_FAST_CHARGE),)
+SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_value_fast_charge := $(TARGET_HEALTH_FAST_CHARGE_VALUE_FAST_CHARGE)
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE),)
+SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_value_super_fast_charge := $(TARGET_HEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE)
+endif
 SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_charging_enabled := $(TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED)
 SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_charging_disabled := $(TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED)
-SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_deadline_path := $(TARGET_HEALTH_CHARGING_CONTROL_DEADLINE_PATH)
 SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_supports_bypass := $(TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS)
 SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_supports_deadline := $(TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_DEADLINE)
+SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_supports_limit := $(TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_LIMIT)
 SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_supports_toggle := $(TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE)
 
 # Gestures
