@@ -1,0 +1,12 @@
+//
+//  SPDX-FileCopyrightText: 2024 Paranoid Android
+//  SPDX-License-Identifier: Apache-2.0
+//
+
+aconfig_values {
+    name: "aconfig-values-ap3a-android.os-all",
+    package: "android.os",
+    srcs: [
+        "*.textproto",
+    ],
+}
