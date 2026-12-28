@@ -64,6 +64,7 @@ soong_config_module_type {
         "target_health_charging_control_limit_start_path",
         "target_health_charging_control_limit_stop_path",
         "target_health_fast_charge_node",
+        "target_health_fast_charge_prop",
         "target_health_fast_charge_value_none",
         "target_health_fast_charge_value_fast_charge",
         "target_health_fast_charge_value_super_fast_charge",
@@ -106,6 +107,9 @@ health_charging_control {
         },
         target_health_fast_charge_node: {
             cppflags: ["-DHEALTH_FAST_CHARGE_NODE=\"%s\""],
+        },
+        target_health_fast_charge_prop: {
+            cppflags: ["-DHEALTH_FAST_CHARGE_PROP=\"%s\""],
         },
         target_health_fast_charge_value_none: {
             cppflags: ["-DHEALTH_FAST_CHARGE_VALUE_NONE=\"%s\""],

@@ -8,6 +8,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <map>
 
@@ -31,7 +32,14 @@ ndk::ScopedAStatus FastCharge::getFastChargeMode(FastChargeMode* _aidl_return) {
     }
 
     std::string content;
-    if (!android::base::ReadFileToString(*fastChargeConfig.node, &content, true)) {
+    if (fastChargeConfig.prop) {
+        const std::string fallback = fastChargeConfig.valueFastCharge.value_or(
+                fastChargeConfig.valueNone.value_or(""));
+        content = android::base::GetProperty(*fastChargeConfig.prop, fallback);
+        if (content.empty()) {
+            content = fallback;
+        }
+    } else if (!android::base::ReadFileToString(*fastChargeConfig.node, &content, true)) {
         LOG(ERROR) << "Failed to read current fast charging value";
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
@@ -50,7 +58,7 @@ ndk::ScopedAStatus FastCharge::getFastChargeMode(FastChargeMode* _aidl_return) {
 
 ndk::ScopedAStatus FastCharge::setFastChargeMode(FastChargeMode in_mode,
                                                  FastChargeMode* _aidl_return) {
-    if (!fastChargeConfig.node) {
+    if (!fastChargeConfig.node && !fastChargeConfig.prop) {
         LOG(ERROR) << "Fast charge not supported";
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
@@ -61,7 +69,12 @@ ndk::ScopedAStatus FastCharge::setFastChargeMode(FastChargeMode in_mode,
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }
 
-    if (!android::base::WriteStringToFile(*value, *fastChargeConfig.node)) {
+    if (fastChargeConfig.prop) {
+        if (!android::base::SetProperty(*fastChargeConfig.prop, *value)) {
+            LOG(ERROR) << "Failed to set fast charge property: " << *fastChargeConfig.prop;
+            return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+        }
+    } else if (!android::base::WriteStringToFile(*value, *fastChargeConfig.node)) {
         LOG(ERROR) << "Failed to write to fast charge node: " << strerror(errno);
         return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
     }

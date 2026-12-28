@@ -53,6 +53,10 @@ ifneq ($(TARGET_HEALTH_FAST_CHARGE_NODE),)
 SOONG_CONFIG_aospaGlobalVars += \
     target_health_fast_charge_node
 endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_PROP),)
+SOONG_CONFIG_aospaGlobalVars += \
+    target_health_fast_charge_prop
+endif
 ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_NONE),)
 SOONG_CONFIG_aospaGlobalVars += \
     target_health_fast_charge_value_none
@@ -101,6 +105,9 @@ SOONG_CONFIG_aospaGlobalVars_target_health_charging_control_limit_stop_path := $
 endif
 ifneq ($(TARGET_HEALTH_FAST_CHARGE_NODE),)
 SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_node := $(TARGET_HEALTH_FAST_CHARGE_NODE)
+endif
+ifneq ($(TARGET_HEALTH_FAST_CHARGE_PROP),)
+SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_prop := $(TARGET_HEALTH_FAST_CHARGE_PROP)
 endif
 ifneq ($(TARGET_HEALTH_FAST_CHARGE_VALUE_NONE),)
 SOONG_CONFIG_aospaGlobalVars_target_health_fast_charge_value_none := $(TARGET_HEALTH_FAST_CHARGE_VALUE_NONE)

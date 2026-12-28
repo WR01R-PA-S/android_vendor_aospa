@@ -11,6 +11,9 @@
 #ifndef HEALTH_FAST_CHARGE_NODE
 #define HEALTH_FAST_CHARGE_NODE
 #endif
+#ifndef HEALTH_FAST_CHARGE_PROP
+#define HEALTH_FAST_CHARGE_PROP
+#endif
 #ifndef HEALTH_FAST_CHARGE_VALUE_NONE
 #define HEALTH_FAST_CHARGE_VALUE_NONE
 #endif
@@ -51,6 +54,7 @@ class FastChargeConfig {
     }
 
     std::optional<std::string> node{HEALTH_FAST_CHARGE_NODE};
+    std::optional<std::string> prop{HEALTH_FAST_CHARGE_PROP};
     std::optional<std::string> valueNone{HEALTH_FAST_CHARGE_VALUE_NONE};
     std::optional<std::string> valueFastCharge{HEALTH_FAST_CHARGE_VALUE_FAST_CHARGE};
     std::optional<std::string> valueSuperFastCharge{HEALTH_FAST_CHARGE_VALUE_SUPER_FAST_CHARGE};
@@ -60,7 +64,7 @@ class FastChargeConfig {
     int64_t supportedModesInternal() const {
         int64_t ret = 0;
 
-        if (node) {
+        if (node || prop) {
             if (valueNone) ret |= static_cast<int>(FastChargeMode::NONE);
             if (valueFastCharge) ret |= static_cast<int>(FastChargeMode::FAST_CHARGE);
             if (valueSuperFastCharge) ret |= static_cast<int>(FastChargeMode::SUPER_FAST_CHARGE);
